@@ -1,104 +1,69 @@
-# CS2 Stickers Downloader
+# CS2 Sticker Downloader
 
-A Python tool to download all Counter-Strike 2 stickers in high quality PNG format. This tool provides two methods to download and organize the complete collection of CS2 stickers.
+![CS2 stickers](assets/banner.png)
 
-## Features
+Downloads every CS2 sticker as a PNG, sorted into folders by tournament and capsule. Run it again later and it only grabs new ones.
 
--  Download all CS2 stickers (1000+ files)
--  Two download methods: Direct GitHub repository or organized API
--  Automatic organization by tournaments, collections, and types
--  Smart downloading (skips existing files)
--  Rate limiting to be respectful to servers
+Needs Python 3.8 or newer. Nothing else to install.
 
-## Installation
+## Commands
 
-### Prerequisites
-- Python 3.7 or higher
+Download every sticker:
 
-### Setup
-1. Clone this repository:
-```bash
-git clone https://github.com/bl4dee/CS2-Sticker-Downloader.git
-cd CS2-Sticker-Downloader
 ```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-Run the script:
-```bash
 python cs2_stickers_downloader.py
 ```
 
-Choose from three options:
-1. **Direct GitHub Repository** - Downloads from the image tracker repository
-2. **CSGO API** - Downloads using the API with better organization
-3. **Both methods** - Downloads using both approaches
-
-## Output Structure
-
-The tool organizes stickers into logical folders:
+Download only stickers that match some words:
 
 ```
-cs2_stickers/
-├── tournaments/
-│   ├── Katowice_2014/
-│   ├── Paris_2023/
-│   └── ...
-├── collections/
-│   ├── Community_Sticker_Capsule_1/
-│   ├── CS20_Sticker_Capsule/
-│   └── ...
-└── types/
-    ├── team/
-    ├── player/
-    └── ...
+python cs2_stickers_downloader.py s1mple
+python cs2_stickers_downloader.py cologne 2026 gold
 ```
 
-## Download Methods
+See what matches without downloading:
 
-### Method 1: Direct GitHub Repository
-- Explores the entire GitHub repository structure
-- Downloads every PNG file found
-- More comprehensive but slower
-- Uses: [counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker)
+```
+python cs2_stickers_downloader.py --list katowice
+```
 
-### Method 2: CSGO API
-- Uses structured API data with metadata
-- Better organization by collections and tournaments
-- Faster and more reliable
-- Uses: [CSGO-API](https://github.com/ByMykel/CSGO-API)
+Save somewhere else (default is the current folder):
 
-## Credits & Data Sources
+```
+python cs2_stickers_downloader.py -o D:\CS2
+```
 
-This tool relies on:
+Change how many files download at once (default 16):
 
-- **Counter-Strike Image Tracker**: [ByMykel/counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker)
-- **CSGO API**: [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API)
+```
+python cs2_stickers_downloader.py -j 8
+```
 
-Special thanks to ByMykel for maintaining these comprehensive resources!
+Get the raw game files from the image tracker repo instead (only about 1,600 files, not the full set but you do get some unreleased stickers):
 
-## Contributing
+```
+python cs2_stickers_downloader.py --raw
+```
 
-**Contributions welcome!**
+Show help:
 
-Ideas for contributions:
-- Support for other CS2 assets (skins, cases, etc.)
-- GUI interface
-- Download progress improvements
+```
+python cs2_stickers_downloader.py --help
+```
 
-## Troubleshooting
+Run the tests:
 
-### Common Issues
+```
+pip install pytest
+pytest -q
+```
 
-**Download fails or times out:**
-- Turn off VPN & wait a couple minutes 
-- The script will resume from where it left off if restarted
+## Notes
 
-**API rate limiting:**
-- The script includes delays to prevent rate limiting
-- If you encounter issues, wait a few minutes and retry
+- Files go into `cs2_stickers_api/` (or `cs2_stickers/` with `--raw`).
+- Ctrl+C is safe. Run it again to pick up where it stopped.
+- On macOS, if you get `certificate verify failed`, run `Install Certificates.command` from your Python folder.
+
+## Credits
+
+Sticker data from [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API) and [ByMykel/counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker). Sticker art belongs to Valve and the teams and players.
